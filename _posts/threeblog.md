@@ -1,93 +1,61 @@
 ---
-date: "2022-07-08T11:50:54.000Z"
-title: Three Blog
-tagline: This is a Tagline If you want to add.
-preview: >-
-  Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-  Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,
-  when an unknown printer took a galley of type and scrambled it to make a type
-  specimen book.
-image: >-
-  https://images.unsplash.com/photo-1640017955477-75b58521007d?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1332&q=80
+date: '2026-08-17T08:00:00.000Z'
+title: Tren IT 2026: Mengapa Interoperabilitas AI Agent Semakin Penting
+tagline: Memahami MCP, A2A, dan cara membangun sistem AI yang dapat bekerja sama.
+preview: Dunia IT bergerak dari chatbot tunggal menuju AI agent yang dapat menggunakan alat, mengakses data, dan berkomunikasi dengan agent lain.
+image: https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80
 ---
 
-# Heading One
+# Tren IT 2026: Mengapa Interoperabilitas AI Agent Semakin Penting
 
-**Lorem Ipsum** is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+Salah satu perkembangan penting di dunia IT adalah pergeseran dari chatbot yang hanya menjawab pertanyaan menuju **AI agent** yang dapat merencanakan tugas, menggunakan tools, dan menjalankan beberapa langkah secara mandiri. Perkembangan ini membuat interoperabilitas menjadi kebutuhan utama.
 
-## This is Heading Two
+## Apa itu AI agent?
 
-Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
+AI agent adalah sistem yang menerima tujuan, memahami konteks, memilih tindakan, lalu mengevaluasi hasilnya. Contohnya adalah agent yang membaca tiket bantuan IT, mencari informasi dari knowledge base, membuat diagnosis awal, dan meneruskan kasus yang membutuhkan manusia.
 
-### This is Heading Three with `inline code`
+Agent tidak sama dengan otomatisasi biasa. Otomatisasi biasanya mengikuti alur yang sudah ditentukan, sedangkan agent dapat memilih langkah berdasarkan konteks. Karena itu, batas izin, audit log, dan persetujuan manusia tetap diperlukan.
 
-Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
+## Peran MCP
 
-#### This is Heading Four With Code Block
+Model Context Protocol atau MCP dirancang untuk menghubungkan aplikasi AI dengan tools dan sumber data. Dengan pola ini, developer dapat memisahkan model dari integrasi layanan seperti database, filesystem, API, atau sistem internal.
 
-```
+Secara sederhana, MCP membantu menjawab pertanyaan: **bagaimana agent menggunakan tools dan data secara konsisten?** Server MCP dapat mengekspos resources, prompts, dan tools dengan kontrak yang lebih terstruktur.
 
-# Auto-generated based on the server's hostname.
-# Set this to the URL used to access the Firezone Web UI.
-default['firezone']['external_url'] = 'https://firezone.example.com'
+## Peran A2A
 
-# Specify the path to your SSL cert and private key.
-# If set to nil (default), a self-signed cert will be generated for you.
-default['firezone']['ssl']['certificate'] = '/path/to/cert.pem'
-default['firezone']['ssl']['certificate_key'] = '/path/to/key.pem'
+Agent2Agent atau A2A berfokus pada komunikasi antar-agent. Google memperkenalkan A2A pada April 2025 sebagai protokol terbuka untuk membantu agent dari framework atau vendor berbeda berkomunikasi. Dalam pola ini, satu agent dapat meminta agent lain menjalankan kemampuan khusus tanpa harus mengetahui detail implementasinya.
 
-```
+Contoh alurnya:
 
-##### Heading Five Code With Max Height
+1. Agent helpdesk menerima laporan perangkat bermasalah.
+2. Agent jaringan memeriksa status koneksi dan konfigurasi.
+3. Agent inventaris mencari data perangkat berdasarkan nomor aset.
+4. Agent helpdesk menyusun jawaban untuk pengguna.
+5. Manusia menyetujui tindakan yang memiliki risiko tinggi.
 
-```
+MCP dan A2A memiliki fokus berbeda: MCP menghubungkan agent dengan tools dan data, sedangkan A2A menghubungkan agent dengan agent lain. Keduanya dapat dipakai bersama dalam sistem multi-agent.
 
-# Auto-generated based on the server's hostname.
-# Set this to the URL used to access the Firezone Web UI.
-default['firezone']['external_url'] = 'https://firezone.example.com'
+## Risiko yang perlu diperhatikan
 
-# Specify the path to your SSL cert and private key.
-# If set to nil (default), a self-signed cert will be generated for you.
-default['firezone']['ssl']['certificate'] = '/path/to/cert.pem'
-default['firezone']['ssl']['certificate_key'] = '/path/to/key.pem'
+Sistem agentic tidak otomatis aman hanya karena menggunakan protokol terbuka. Beberapa risiko yang perlu dirancang sejak awal:
 
-# Auto-generated based on the server's hostname.
-# Set this to the URL used to access the Firezone Web UI.
-default['firezone']['external_url'] = 'https://firezone.example.com'
+- **Izin berlebihan:** agent hanya boleh mengakses data dan tools yang diperlukan.
+- **Prompt injection:** data dari pengguna atau web dapat berisi instruksi berbahaya.
+- **Kebocoran data:** hindari mengirim informasi sensitif ke agent yang tidak berwenang.
+- **Tindakan tanpa pengawasan:** tambahkan approval untuk penghapusan data atau perubahan sistem.
+- **Sulit dilacak:** simpan log input, keputusan, tool call, dan hasil setiap agent.
 
-# Specify the path to your SSL cert and private key.
-# If set to nil (default), a self-signed cert will be generated for you.
-default['firezone']['ssl']['certificate'] = '/path/to/cert.pem'
-default['firezone']['ssl']['certificate_key'] = '/path/to/key.pem'
+## Langkah praktis untuk developer pemula
 
-```
+Mulailah dari workflow kecil, misalnya agent yang membaca dokumentasi dan menghasilkan checklist troubleshooting. Gunakan data tiruan, batasi tools dalam mode read-only, dan uji kasus gagal sebelum memberi akses ke sistem produksi.
 
-## BLockquote
+Pelajari struktur API, autentikasi, validasi input, observability, dan keamanan jaringan. Kemampuan fundamental tersebut tetap penting meskipun AI dapat membantu menulis kode.
 
-> Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
+## Referensi
 
-## Ordered List with horizontal line
+- [Announcing the Agent2Agent Protocol - Google Developers Blog](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)
+- [Agent2Agent Protocol - Google Cloud](https://cloud.google.com/blog/products/ai-machine-learning/agent2agent-protocol-is-getting-an-upgrade)
+- [New tools and features in the Responses API - OpenAI](https://openai.com/index/new-tools-and-features-in-the-responses-api/)
 
-1. First item
-2. Second item
-3. Third item
-4. Fourth item
-
----
-
-## Unordered List With Horizontal line
-
-- First item
-- Second item
-- Third item
-- Fourth item
-
----
-
-## Links
-
-My favorite search engine is [Duck Duck Go](https://duckduckgo.com).
-
-## Images
-
-![An old rock in the desert](https://images.unsplash.com/photo-1654475677192-2d869348bb4c?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80)
+Artikel ini menggambarkan kondisi ekosistem hingga Agustus 2026. Standar dan implementasi agent dapat berubah dengan cepat, sehingga dokumentasi resmi perlu menjadi rujukan ketika mulai membangun sistem nyata.

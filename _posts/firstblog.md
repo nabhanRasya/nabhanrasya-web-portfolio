@@ -1,62 +1,77 @@
 ---
-date: '2022-07-15T11:50:54.000Z'
-title: Amazing Blog
-tagline: This is a Tagline If you want to add.
-preview: >-
-  Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-  Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,
-  when an unknown printer took a galley of type and scrambled it to make a type
-  specimen book.
-image: >-
-  https://images.unsplash.com/photo-1656188505561-19f1a1b6cda8?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1632&q=80
+date: '2026-08-19T08:00:00.000Z'
+title: Memahami Git: Fundamental Version Control untuk Pemula
+tagline: Cara menyimpan riwayat kode dan bekerja lebih aman dengan Git.
+preview: Git membantu developer mencatat perubahan kode, membuat percobaan terpisah, dan berkolaborasi tanpa saling menimpa pekerjaan.
+image: https://images.unsplash.com/photo-1556075798-4825dfaaf498?auto=format&fit=crop&w=1200&q=80
 ---
 
-# Heading One
+# Memahami Git: Fundamental Version Control untuk Pemula
 
-**Lorem Ipsum** is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+Git adalah sistem version control yang menyimpan riwayat perubahan pada proyek. Dengan Git, kita dapat mengetahui siapa yang mengubah file, membandingkan versi, dan mengembalikan kode ketika terjadi kesalahan.
 
-## This is Heading Two
+## Tiga area penting di Git
 
-Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
+Git bekerja melalui tiga area:
 
-### This is Heading Three
+1. **Working directory** adalah file yang sedang kita ubah.
+2. **Staging area** berisi perubahan yang dipilih untuk disimpan.
+3. **Repository** berisi commit atau snapshot permanen dari proyek.
 
-Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
+Alurnya sederhana: ubah file, masukkan perubahan ke staging, lalu buat commit.
 
-#### This is Heading Four With Code Block
+## Perintah dasar
 
-```jsx
-<code className={className} {...props}>
-  {children}
-</code>
+```bash
+git init
+git status
+git add nama-file.js
+git commit -m "Tambah komponen header"
 ```
 
-## BLockquote
+`git init` membuat repository baru. `git status` menunjukkan kondisi file. `git add` memilih perubahan, sedangkan `git commit` menyimpannya dengan pesan yang menjelaskan pekerjaan tersebut.
 
-> Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
+Untuk melihat riwayat, gunakan:
 
-## Ordered List with horizontal line
+```bash
+git log --oneline
+git diff
+```
 
-1. First item
-2. Second item
-3. Third item
-4. Fourth item
+`git diff` membantu memeriksa perubahan sebelum commit. Kebiasaan ini penting agar kode yang tidak sengaja berubah tidak ikut tersimpan.
 
----
+## Branch untuk pekerjaan terpisah
 
-## Unordered List With Horizontal line
+Branch memungkinkan kita mengembangkan fitur tanpa mengganggu branch utama.
 
-- First item
-- Second item
-- Third item
-- Fourth item
+```bash
+git switch -c fitur-halaman-blog
+git add .
+git commit -m "Tambah halaman blog"
+git switch main
+git merge fitur-halaman-blog
+```
 
----
+Gunakan branch dengan nama yang jelas, seperti `fitur-contact-form`, `fix-navbar-mobile`, atau `docs-setup`. Satu branch sebaiknya fokus pada satu pekerjaan agar proses review lebih mudah.
 
-## Links
+## GitHub dan remote repository
 
-My favorite search engine is [Duck Duck Go](https://duckduckgo.com).
+Remote adalah repository yang berada di server seperti GitHub. Hubungkan proyek lokal dengan remote menggunakan:
 
-## Images
+```bash
+git remote add origin https://github.com/user/nama-repo.git
+git push -u origin main
+git pull origin main
+```
 
-![An old rock in the desert](https://images.unsplash.com/photo-1654475677192-2d869348bb4c?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80)
+Sebelum mulai bekerja, jalankan `git pull` agar kode lokal terbaru. Setelah commit selesai, gunakan `git push` untuk mengirim perubahan.
+
+## Kebiasaan yang baik
+
+- Buat commit kecil dengan satu tujuan.
+- Gunakan pesan commit dalam bentuk perintah, misalnya `Add blog card`.
+- Jangan commit `.env`, password, token, atau folder `node_modules`.
+- Gunakan `.gitignore` untuk mengecualikan file lokal.
+- Periksa `git diff` sebelum melakukan commit.
+
+Git bukan sekadar tempat menyimpan kode. Jika digunakan dengan disiplin, Git menjadi catatan perkembangan proyek dan alat komunikasi antaranggota tim.
