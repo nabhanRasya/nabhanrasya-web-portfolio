@@ -1,8 +1,8 @@
 ---
 date: '2026-08-18T08:00:00.000Z'
-title: Fundamental React dan Next.js: Komponen, Props, dan State
-tagline: Memahami tiga konsep utama untuk membangun antarmuka web interaktif.
-preview: React membuat antarmuka dari komponen yang dapat digunakan kembali, sedangkan Next.js membantu mengatur routing dan kebutuhan aplikasi web yang lebih lengkap.
+title: "Fundamental React dan Next.js: Komponen, Props, dan State"
+tagline: "Memahami tiga konsep utama untuk membangun antarmuka web interaktif."
+preview: "React membuat antarmuka dari komponen yang dapat digunakan kembali, sedangkan Next.js membantu mengatur routing dan kebutuhan aplikasi web yang lebih lengkap."
 image: https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=80
 ---
 

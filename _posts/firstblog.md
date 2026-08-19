@@ -1,8 +1,8 @@
 ---
 date: '2026-08-19T08:00:00.000Z'
-title: Memahami Git: Fundamental Version Control untuk Pemula
-tagline: Cara menyimpan riwayat kode dan bekerja lebih aman dengan Git.
-preview: Git membantu developer mencatat perubahan kode, membuat percobaan terpisah, dan berkolaborasi tanpa saling menimpa pekerjaan.
+title: "Memahami Git: Fundamental Version Control untuk Pemula"
+tagline: "Cara menyimpan riwayat kode dan bekerja lebih aman dengan Git."
+preview: "Git membantu developer mencatat perubahan kode, membuat percobaan terpisah, dan berkolaborasi tanpa saling menimpa pekerjaan."
 image: https://images.unsplash.com/photo-1556075798-4825dfaaf498?auto=format&fit=crop&w=1200&q=80
 ---
 

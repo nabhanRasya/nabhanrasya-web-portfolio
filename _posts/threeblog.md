@@ -1,8 +1,8 @@
 ---
 date: '2026-08-17T08:00:00.000Z'
-title: Tren IT 2026: Mengapa Interoperabilitas AI Agent Semakin Penting
-tagline: Memahami MCP, A2A, dan cara membangun sistem AI yang dapat bekerja sama.
-preview: Dunia IT bergerak dari chatbot tunggal menuju AI agent yang dapat menggunakan alat, mengakses data, dan berkomunikasi dengan agent lain.
+title: "Tren IT 2026: Mengapa Interoperabilitas AI Agent Semakin Penting"
+tagline: "Memahami MCP, A2A, dan cara membangun sistem AI yang dapat bekerja sama."
+preview: "Dunia IT bergerak dari chatbot tunggal menuju AI agent yang dapat menggunakan alat, mengakses data, dan berkomunikasi dengan agent lain."
 image: https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80
 ---
 
