@@ -1,14 +1,13 @@
 import fs from "fs";
-import { join } from "path";
 import matter from "gray-matter";
+import { getPostFilePath } from "../../../utils/api";
 
 export default function handler(req, res) {
-  const postsfolder = join(process.cwd(), `/_posts/`);
   if (process.env.NODE_ENV === "development") {
     if (req.method === "POST") {
       const { date, title, tagline, preview, image } = req.body.variables;
       fs.writeFile(
-        postsfolder + req.body.slug + ".md",
+        getPostFilePath(req.body.slug),
         matter.stringify(req.body.content, {
           date,
           title,

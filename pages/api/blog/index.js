@@ -3,6 +3,7 @@ import matter from "gray-matter";
 import { join } from "path";
 import { v4 as uuidv4 } from "uuid";
 import { getRandomImage } from "../../../utils";
+import { getPostFilePath } from "../../../utils/api";
 
 export default function handler(req, res) {
   const postsfolder = join(process.cwd(), `/_posts/${uuidv4()}.md`);
@@ -20,7 +21,7 @@ export default function handler(req, res) {
       res.status(200).json({ status: "CREATED" });
     }
     if (req.method === "DELETE") {
-      const deleteFile = join(process.cwd(), `/_posts/${req.body.slug}.md`);
+      const deleteFile = getPostFilePath(req.body.slug);
       fs.unlinkSync(deleteFile);
       res.status(200).json({ status: "DONE" });
     }
