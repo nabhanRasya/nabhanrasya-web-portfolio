@@ -10,11 +10,12 @@ import Head from "next/head";
 import Button from "../components/Button";
 import Link from "next/link";
 import Cursor from "../components/Cursor";
+import { getAllProjects } from "../utils/projects";
 
 // Local Data
 import data from "../data/portfolio.json";
 
-export default function Home() {
+export default function Home({ projects }) {
   // Ref
   const workRef = useRef();
   const aboutRef = useRef();
@@ -97,13 +98,13 @@ export default function Home() {
           <h1 className="text-2xl text-bold">Work.</h1>
 
           <div className="mt-5 laptop:mt-10 grid grid-cols-1 tablet:grid-cols-2 gap-4">
-            {data.projects.map((project) => (
+            {projects.map((project) => (
               <WorkCard
-                key={project.id}
-                img={project.imageSrc}
+                key={project.slug}
+                img={project.image}
                 name={project.title}
                 description={project.description}
-                onClick={() => window.open(project.url)}
+                href={`/project/${project.slug}`}
               />
             ))}
           </div>
@@ -139,4 +140,12 @@ export default function Home() {
       </div>
     </div>
   );
+}
+
+export async function getStaticProps() {
+  return {
+    props: {
+      projects: getAllProjects(),
+    },
+  };
 }

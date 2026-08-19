@@ -1,7 +1,8 @@
 import React from "react";
+import Link from "next/link";
 
-const WorkCard = ({ img, name, description, onClick }) => {
-  return (
+const WorkCard = ({ img, name, description, onClick, href }) => {
+  const card = (
     <div
       className="overflow-hidden rounded-lg p-2 laptop:p-4 first:ml-0 link"
       onClick={onClick}
@@ -23,6 +24,14 @@ const WorkCard = ({ img, name, description, onClick }) => {
         {description ? description : "Description"}
       </h2>
     </div>
+  );
+
+  return href ? (
+    <Link href={href} className="block">
+      {card}
+    </Link>
+  ) : (
+    card
   );
 };
 
